@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="모두의 어쏘 — 법률 실무 AI 스킬 패키지 소개 및 사용 안내서">
+<title>모두의 어쏘 — 소개 · 사용 안내서</title>
+<style>
+  :root {
+    --ink: #232b36;
+    --ink-soft: #4a5462;
+    --ink-faint: #7b8494;
+    --ground: #fafaf8;
+    --paper2: #f0f1ed;
+    --card: #ffffff;
+    --navy: #2e4a66;
+    --navy-deep: #22394f;
+    --seal: #b8382c;
+    --seal-soft: #f7e9e7;
+    --line: #dde0da;
+    --line-soft: #e8eae4;
+    --serif: "Noto Serif KR", "Source Han Serif K", "Nanum Myeongjo", "AppleMyungjo", Batang, "Times New Roman", serif;
+    --sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- top nav ---------- */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250,250,248,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topnav-inner {
+    max-width: 960px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 20px;
+    height: 56px; overflow-x: auto;
+  }
+  .topnav .brand {
+    font-family: var(--serif); font-weight: 700; font-size: 16px;
+    color: var(--ink); white-space: nowrap; margin-right: 4px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .brand-seal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border: 1.5px solid var(--seal);
+    border-radius: 4px; color: var(--seal);
+    font-size: 10px; font-weight: 700; font-family: var(--serif);
+    letter-spacing: 0;
+  }
+  .topnav a.navlink {
+    color: var(--ink-soft); text-decoration: none; font-size: 13.5px;
+    white-space: nowrap; padding: 4px 2px;
+  }
+  .topnav a.navlink:hover { color: var(--navy); }
+  .topnav a.navlink:focus-visible, a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 2px;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+  .hero-eyebrow {
+    font-size: 12.5px; letter-spacing: .18em; color: var(--navy);
+    font-weight: 600; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(38px, 6vw, 56px); line-height: 1.2;
+    margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance;
+  }
+  .hero .hero-en {
+    font-family: var(--serif); font-style: italic; font-size: 17px;
+    color: var(--ink-faint); margin: 0 0 28px;
+  }
+  .hero .lede {
+    font-size: 18.5px; line-height: 1.8; color: var(--ink-soft);
+    max-width: 620px; margin: 0 0 36px; text-wrap: pretty;
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 28px;
+    font-size: 13.5px; color: var(--ink-faint);
+  }
+  .hero-meta b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hero-stamp {
+    float: right; margin: 8px 0 16px 24px;
+    width: 88px; height: 88px; border: 2.5px solid var(--seal);
+    border-radius: 10px; color: var(--seal);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-weight: 700; font-size: 26px;
+    line-height: 1.25; text-align: center;
+    transform: rotate(-4deg); opacity: .88;
+    letter-spacing: .04em;
+  }
+  @media (max-width: 560px) { .hero-stamp { width: 68px; height: 68px; font-size: 20px; } }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0 8px; }
+  .sec-label {
+    font-size: 12px; letter-spacing: .16em; color: var(--seal);
+    font-weight: 700; margin-bottom: 10px;
+  }
+  section h2 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(26px, 3.4vw, 32px); line-height: 1.3;
+    margin: 0 0 20px; letter-spacing: -.01em; text-wrap: balance;
+  }
+  section h3 {
+    font-size: 17px; font-weight: 700; margin: 36px 0 12px;
+    letter-spacing: -.01em;
+  }
+  section p { max-width: 680px; color: var(--ink-soft); margin: 0 0 16px; text-wrap: pretty; }
+  section p b, section li b { color: var(--ink); font-weight: 600; }
+  section ul { max-width: 680px; color: var(--ink-soft); padding-left: 22px; margin: 0 0 16px; }
+  section li { margin-bottom: 6px; }
+
+  /* ---------- feature cards ---------- */
+  .feat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px; margin: 28px 0 24px;
+  }
+  .feat {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 20px 20px 18px;
+  }
+  .feat h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--navy-deep); }
+  .feat p { font-size: 13.5px; line-height: 1.65; margin: 0; color: var(--ink-soft); }
+
+  /* ---------- steps ---------- */
+  .steps { display: flex; flex-direction: column; gap: 0; margin: 28px 0 8px; max-width: 720px; }
+  .step {
+    display: grid; grid-template-columns: 44px 1fr; gap: 18px;
+    padding: 22px 0; border-top: 1px solid var(--line-soft);
+  }
+  .step:last-child { border-bottom: 1px solid var(--line-soft); }
+  .step-no {
+    font-family: var(--serif); font-size: 24px; font-weight: 700;
+    color: var(--navy); line-height: 1.2; font-variant-numeric: tabular-nums;
+  }
+  .step h4 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+  .step p { margin: 0; font-size: 14.5px; }
+
+  .say {
+    display: inline-block; background: var(--paper2);
+    border: 1px solid var(--line); border-radius: 100px;
+    padding: 3px 14px; font-size: 13.5px; color: var(--ink);
+    margin: 3px 4px 3px 0; white-space: nowrap;
+  }
+  .say::before { content: "“"; color: var(--seal); font-weight: 700; margin-right: 1px; }
+  .say::after { content: "”"; color: var(--seal); font-weight: 700; margin-left: 1px; }
+
+  /* ---------- chain diagram ---------- */
+  .chain {
+    display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px;
+    margin: 26px 0 10px;
+  }
+  .chain-node {
+    flex: 1 1 150px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 14px 16px; min-width: 150px;
+  }
+  .chain-node .cn-step { font-size: 11px; letter-spacing: .12em; color: var(--navy); font-weight: 700; }
+  .chain-node h5 { margin: 4px 0 4px; font-size: 14.5px; font-weight: 700; }
+  .chain-node p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-faint); }
+  .chain-arrow {
+    align-self: center; color: var(--ink-faint); font-size: 16px; flex: 0 0 auto;
+  }
+  @media (max-width: 700px) { .chain { flex-direction: column; } .chain-arrow { transform: rotate(90deg); align-self: flex-start; margin-left: 20px; } }
+
+  /* ---------- catalog ---------- */
+  .group { margin: 36px 0 0; }
+  .group-head {
+    display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 0;
+  }
+  .group-key {
+    font-family: var(--serif); font-weight: 700; font-size: 22px; color: var(--seal);
+  }
+  .group-head h3 { margin: 0; font-size: 18px; }
+  .group-head .group-note { font-size: 13px; color: var(--ink-faint); margin-left: auto; }
+  .skill {
+    display: grid; grid-template-columns: minmax(190px, 240px) 1fr;
+    gap: 8px 24px; padding: 18px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  @media (max-width: 640px) { .skill { grid-template-columns: 1fr; gap: 4px; } }
+  .skill-name { font-weight: 700; font-size: 15px; line-height: 1.5; }
+  .skill-name .skill-id {
+    display: block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11.5px; color: var(--ink-faint); font-weight: 400; margin-top: 3px;
+    word-break: break-all;
+  }
+  .skill-body { font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+  .skill-body .skill-desc { margin: 0 0 8px; max-width: none; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge {
+    font-size: 11.5px; font-weight: 600; letter-spacing: .04em;
+    border-radius: 4px; padding: 1.5px 8px;
+    background: #eef2f6; color: var(--navy-deep); border: 1px solid #dbe3ea;
+  }
+  .badge.out { background: var(--seal-soft); color: #96311f; border-color: #ecd4d0; }
+
+  /* ---------- phrasebook ---------- */
+  .phrase-cols {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px; margin: 24px 0 10px;
+  }
+  .phrase-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 18px 20px 14px;
+  }
+  .phrase-card h4 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--navy-deep); }
+  .phrase-card .say { display: block; width: fit-content; max-width: 100%; white-space: normal; margin-bottom: 6px; }
+
+  /* ---------- rules ---------- */
+  .rule-list { list-style: none; padding: 0; margin: 24px 0 8px; max-width: 720px; }
+  .rule-list li {
+    display: grid; grid-template-columns: 8px 1fr; gap: 16px;
+    padding: 16px 0; border-top: 1px solid var(--line-soft); margin: 0;
+    font-size: 14.5px; color: var(--ink-soft);
+  }
+  .rule-list li:last-child { border-bottom: 1px solid var(--line-soft); }
+  .rule-list li::before {
+    content: ""; width: 8px; height: 8px; border-radius: 2px;
+    background: var(--navy); margin-top: 8px;
+  }
+  code.path {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px; background: var(--paper2); border: 1px solid var(--line);
+    border-radius: 4px; padding: 1px 6px; color: var(--ink);
+  }
+
+  .callout {
+    max-width: 720px; background: var(--seal-soft); border: 1px solid #ecd4d0;
+    border-radius: 8px; padding: 18px 22px; margin: 28px 0;
+    font-size: 14.5px; color: #6e3128; line-height: 1.75;
+  }
+  .callout b { color: #96311f; }
+
+  /* ---------- faq ---------- */
+  .faq { max-width: 720px; margin: 24px 0 8px; }
+  details {
+    border-top: 1px solid var(--line-soft);
+  }
+  details:last-child { border-bottom: 1px solid var(--line-soft); }
+  summary {
+    cursor: pointer; list-style: none; padding: 16px 4px;
+    font-weight: 600; font-size: 15px; color: var(--ink);
+    display: flex; align-items: center; gap: 10px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "＋"; color: var(--seal); font-weight: 400; font-size: 16px;
+    flex: 0 0 auto;
+  }
+  details[open] summary::before { content: "－"; }
+  details .faq-body { padding: 0 4px 18px 30px; font-size: 14.5px; color: var(--ink-soft); }
+  details .faq-body p { margin: 0 0 10px; }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 72px; border-top: 1px solid var(--line);
+    background: var(--paper2);
+  }
+  .footer-inner {
+    max-width: 960px; margin: 0 auto; padding: 40px 24px 48px;
+    display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: baseline;
+    font-size: 13.5px; color: var(--ink-faint);
+  }
+  .footer-inner .f-brand { font-family: var(--serif); font-weight: 700; font-size: 16px; color: var(--ink); }
+  .footer-inner a { color: var(--navy); text-decoration: none; }
+  .footer-inner a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="목차">
+  <div class="topnav-inner">
+    <span class="brand"><span class="brand-seal">쏘</span>모두의 어쏘</span>
+    <a class="navlink" href="#about">소개</a>
+    <a class="navlink" href="#start">시작하기</a>
+    <a class="navlink" href="#chain">동작 원리</a>
+    <a class="navlink" href="#catalog">스킬 카탈로그</a>
+    <a class="navlink" href="#phrases">요청 문구집</a>
+    <a class="navlink" href="#rules">작업 규칙</a>
+    <a class="navlink" href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-stamp" aria-hidden="true">모두<br>어쏘</div>
+    <div class="hero-eyebrow">법률 실무 AI 스킬 패키지 · 사용 안내서</div>
+    <h1>모두의 어쏘</h1>
+    <p class="hero-en">Everyone&rsquo;s Associate — 모든 변호사님의 어쏘 변호사</p>
+    <p class="lede">
+      모두의 어쏘는 Claude 위에서 동작하는 <strong>법률 실무 전용 스킬 패키지</strong>입니다.
+      준비서면 초안, 소송기록 정리, 재산분할명세표, 양육비 계산까지 —
+      평소 말하듯 요청하면, 검증 절차가 내장된 어쏘 변호사가 실무 문서를 만들어 드립니다.
+    </p>
+    <div class="hero-meta">
+      <span>스킬 <b>22</b>개</span>
+      <span>분야 <b>6</b>개 그룹</span>
+      <span>특화 <b>이혼 · 가사</b></span>
+      <span>개발 <b>조미현 변호사</b> (법무법인 일맥)</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-label">01 — 소개</div>
+      <h2>모두의 어쏘란 무엇인가요?</h2>
+      <p>
+        <b>스킬(skill)</b>은 Claude에게 심어 두는 업무 매뉴얼입니다. 서면의 골격을 어떻게 짜는지,
+        판례는 어떤 형식으로 인용하는지, 파일명은 어떻게 붙이는지 — 우리가 어쏘 변호사에게
+        가르치는 것들을 미리 가르쳐 둔 것이라고 생각하시면 됩니다.
+      </p>
+      <p>
+        모두의 어쏘는 이런 스킬 <b>22개를 묶은 패키지</b>입니다. 별도 프로그램을 배울 필요 없이,
+        Claude와 대화하듯 요청하면 요청 내용에 맞는 스킬이 <b>자동으로 발동</b>합니다.
+        "준비서면 써줘"라고 하면 준비서면 스킬이, "양육비 계산해줘"라고 하면 양육비 계산 스킬이 작동하는 식입니다.
+      </p>
+      <div class="feat-grid">
+        <div class="feat">
+          <h4>사실 날조 방지가 기본값</h4>
+          <p>모든 법률 산출물에 5단계 엄정 절차가 자동 적용됩니다. 근거 없는 내용은 지어내지 않고, 확인이 필요한 항목은 빈칸으로 남겨 별도 보고합니다.</p>
+        </div>
+        <div class="feat">
+          <h4>법원 제출 형식 자동 준수</h4>
+          <p>민사소송규칙(대법원규칙 제2670호)의 용지·여백·글자크기·줄간격이 워드 산출물에 자동 적용됩니다.</p>
+        </div>
+        <div class="feat">
+          <h4>실제 서면에서 배운 문체</h4>
+          <p>실측 서면 28건을 분석해 만든 내용 구조·문체 표준이 내장되어, 초안이 "AI 말투"가 아니라 실무 서면의 어조로 나옵니다.</p>
+        </div>
+        <div class="feat">
+          <h4>이혼 · 가사 실무 특화</h4>
+          <p>재산분할, 양육비, 면접교섭, 상간 사건 등 가사 실무에서 반복되는 문서 유형을 집중적으로 다룹니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="sec-label">02 — 시작하기</div>
+      <h2>세 단계면 충분합니다</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-no">1</div>
+          <div>
+            <h4>플러그인 설치를 확인합니다</h4>
+            <p>모두의 어쏘는 라이선스 계약에 따라 제공됩니다. 설치·계정 연결이 아직 안 되어 있다면 조미현 변호사(<a href="mailto:mhcho@ilmaclaw.co.kr" style="color:var(--navy)">mhcho@ilmaclaw.co.kr</a>)에게 문의해 주세요. 설치가 끝나면 별도 설정 없이 바로 사용할 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">2</div>
+          <div>
+            <h4>사건 자료를 작업 폴더에 넣습니다</h4>
+            <p>소송기록 PDF, 상대방 서면, 증거 자료 등 작업의 재료가 되는 파일을 사건별 폴더에 모아 두고, 그 폴더에서 Claude를 시작합니다. 자료가 없어도 되는 작업(계약서 양식, 요청서 등)은 이 단계를 건너뛰어도 됩니다.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-no">3</div>
+          <div>
+            <h4>평소 말하듯 요청합니다</h4>
+            <p>
+              특별한 명령어가 필요 없습니다. 아래처럼 말하면 알맞은 스킬이 자동으로 발동합니다.<br>
+              <span class="say">상대방 준비서면 반박하는 준비서면 초안 잡아줘</span>
+              <span class="say">이 기록으로 케이스 위키 만들어줘</span>
+              <span class="say">양육비 계산해줘</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:14px; margin-top:20px;">
+        완성된 문서는 작업 폴더 아래 <code class="path">output/</code> 폴더에 저장되고,
+        각 산출물 옆에는 검증 내역을 담은 QA 보고서(<code class="path">_QA.md</code>)가 함께 만들어집니다.
+      </p>
+    </div>
+  </section>
+
+  <section id="chain">
+    <div class="wrap">
+      <div class="sec-label">03 — 동작 원리</div>
+      <h2>서면 하나에 네 겹의 검증이 함께 움직입니다</h2>
+      <p>
+        서면 작성을 요청하면 문서유형 스킬 하나만 작동하는 게 아닙니다.
+        어떤 서면이든 아래 <b>베이스라인 체인</b>이 자동으로 함께 발동해, 절차 → 내용 → 문체 → 형식의
+        순서로 결과물을 통과시킵니다. 사용자가 따로 챙길 필요는 없고, "왜 결과물이 이런 순서로 보고되는지"를
+        이해하는 데 참고하시면 됩니다.
+      </p>
+      <div class="chain">
+        <div class="chain-node">
+          <div class="cn-step">STEP 1 · 절차</div>
+          <h5>엄정 작업 절차</h5>
+          <p>할루시네이션 금지 · 소스 우선 · 확인 필요 항목 전수 표시 · QA 보고서 생성</p>
+        </div>
+        <div class="chain-arrow" aria-hidden="true">→</div>
+        <div class="chain-node">
+          <div class="cn-step">STEP 2 · 내용</div>
+          <h5>서면 내용 구조</h5>
+          <p>쟁점 추출 · 논증 골격 · 판례/조문 인용 규칙 · 결론부 구성</p>
+        </div>
+        <div class="chain-arrow" aria-hidden="true">→</div>
+        <div class="chain-node">
+          <div class="cn-step">STEP 3 · 문체</div>
+          <h5>어조 · 문체 표준</h5>
+          <p>실측 서면 기반 종결어미 · 접속어 · 강조 수위 · 단락 리듬</p>
+        </div>
+        <div class="chain-arrow" aria-hidden="true">→</div>
+        <div class="chain-node">
+          <div class="cn-step">STEP 4 · 형식</div>
+          <h5>법원 제출 형식</h5>
+          <p>민소규칙 서식 · 영문 파일명 · output/ 저장 · 페이지 번호</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <div class="wrap">
+      <div class="sec-label">04 — 스킬 카탈로그</div>
+      <h2>22개 스킬, 6개 그룹</h2>
+      <p>
+        각 스킬의 <b>"이렇게 말하세요"</b> 문구는 실제로 스킬을 발동시키는 요청 예시입니다.
+        꼭 똑같이 말할 필요는 없지만, 비슷한 표현을 쓰면 원하는 스킬이 정확히 잡힙니다.
+      </p>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="group-key">A</span>
+          <h3>인프라 · 절차 — 베이스라인 6피스 체인</h3>
+          <span class="group-note">직접 부를 일 없음 · 자동 발동</span>
+        </div>
+        <div class="skill">
+          <div class="skill-name">엄정 작업 절차<span class="skill-id">lawyer-strict-workflow · v1.6</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">모든 법률 산출물에 가장 먼저 적용되는 5단계 절차. 할루시네이션 금지, 제공 자료 우선, 반대사실 확인, QA 보고서 작성, 무오류 검토를 강제합니다.</p>
+            <div class="badges"><span class="badge">자동 적용</span><span class="badge out">_QA.md 동반</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">법원 제출 형식 표준<span class="skill-id">korean-legal-format</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">민사소송규칙 기준 서식(여백·글자크기·줄간격·분량)과 영문 파일명 규칙, output 폴더 저장을 워드 산출물에 자동 적용합니다.</p>
+            <div class="badges"><span class="badge">자동 적용</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">서면 내용 · 문체 일반표준 (1층)<span class="skill-id">common-substance · common-persona · v0.2</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">한국 법조 실무의 일반 규범에 근거한 서면 내용 구조와 어조·문체의 공통 기반입니다.</p>
+            <div class="badges"><span class="badge">자동 적용</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">개인화 내용 · 문체 표준 (2층)<span class="skill-id">legal-substance · legal-persona · v0.3</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">14년차 이혼전문변호사의 실측 서면 28건을 분석해 만든 개인화 층. 쟁점 분할, 소제목 작성, 4단 반박 리듬, 판례 인용 밀도까지 실제 서면의 방식을 따릅니다.</p>
+            <div class="badges"><span class="badge">자동 적용</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="group-key">B</span>
+          <h3>법원 제출 서면 · 문서유형</h3>
+        </div>
+        <div class="skill">
+          <div class="skill-name">준비서면 작성<span class="skill-id">preparatory-brief-drafting · v0.1</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">계속 중인 민사·가사 사건에서 즉시 제출 가능한 준비서면을 작성합니다. 기존 소송서류를 전부 정독해 쟁점 대조표를 만들고, 상대방 주장 전부에 「상대 주장 → 부당성 → 우리 근거」로 대응하며, 신규 서증 연번과 인용 면수를 원문과 1:1 대조합니다.</p>
+            <div class="badges">
+              <span class="say">준비서면 써줘</span><span class="say">답변서 반박 서면 초안</span><span class="say">석명준비명령 답변</span>
+              <span class="badge out">.docx</span>
+            </div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">본인진술서 작성<span class="skill-id">party-statement-builder · v0.1</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">이혼·상간·양육·상속 사건에서 당사자 1인칭 시점의 본인진술서를 작성합니다.</p>
+            <div class="badges"><span class="say">본인진술서 만들어줘</span><span class="badge out">.docx</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">사건위임(수임)계약서<span class="skill-id">retainer-contract-drafting · v0.2</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">법무법인 일맥 표준 16조 체계의 사건위임계약서를 작성합니다.</p>
+            <div class="badges"><span class="say">수임계약서 작성해줘</span><span class="badge out">.docx</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">변론기일 복대리 요청서<span class="skill-id">hearing-coverage-request · v0.1</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">복대리 변호사에게 전달할 변론기일 요청서를 A4 1매 고정 분량으로 만듭니다.</p>
+            <div class="badges"><span class="say">복대리 요청서 만들어줘</span><span class="badge out">.docx · A4 1매</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="group-key">C</span>
+          <h3>상담 · 사건분석</h3>
+        </div>
+        <div class="skill">
+          <div class="skill-name">상담 전 분석보고서<span class="skill-id">pre-consult-analysis-report · v0.1.3</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">수임 전 검토 단계에서 내부용·의뢰인용 분석보고서를 작성합니다.</p>
+            <div class="badges"><span class="say">상담 전 분석보고서 만들어줘</span><span class="badge out">.docx</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">상담 후 분석보고서<span class="skill-id">post-consult-analysis-report · v0.1</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">상담 내용을 토대로 수임 결정과 사건 전략을 담은 4개 파일 세트를 산출합니다.</p>
+            <div class="badges"><span class="say">상담 후 분석보고서 정리해줘</span><span class="badge out">.docx × 4</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="group-key">D</span>
+          <h3>기록 · 증거 · 자료 처리</h3>
+        </div>
+        <div class="skill">
+          <div class="skill-name">케이스 위키 (v2.2)<span class="skill-id">case-wiki-strict-v2-2</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">소송기록 PDF 묶음을 분석해 당사자·쟁점·증거(갑/을 분리)·타임라인을 교차링크한 로컬 HTML 위키를 만듭니다. 공문서 우선·출처 등급 태깅·추정 금지의 출처 규율이 핵심이며, 기일 D-day 현황판과 항목별 메모 기능을 갖췄습니다.</p>
+            <div class="badges"><span class="say">이 기록으로 케이스 위키 만들어줘</span><span class="say">사건기록 정리해줘</span><span class="badge out">로컬 HTML</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">케이스 위키 + 인용 색인 (v3.1)<span class="skill-id">case-wiki-strict-v3-1</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">v2 계열의 상위 버전. 서면 작성 시 인용할 구절이 어느 파일 몇 면(몇 행)에 있는지 찾아 주는 「인용 색인(핀포인트)」이 추가된 디지털 부전지입니다. 본안서면·절차(진행경과) 축도 함께 담습니다.</p>
+            <div class="badges"><span class="say">이 구절 기록 어디에 있어?</span><span class="say">인용할 부분 찾아줘</span><span class="badge out">로컬 HTML</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">증거 선별 · 가치평가<span class="skill-id">evidence-triage · v0.2</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">보유 증거를 기제출/미제출로 나눠 선별하고 증거가치를 평가합니다.</p>
+            <div class="badges"><span class="say">이 증거들 선별하고 가치평가해줘</span><span class="badge out">.docx · .xlsx</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">증거 PDF 하이라이팅<span class="skill-id">pdf-evidence-highlighting · v0.2</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">증거 PDF의 핵심 구절에 행 단위 음영을 원본에 번인(burn-in)합니다. 재판부 열람 환경에서 사라질 수 있는 주석 방식은 쓰지 않습니다.</p>
+            <div class="badges"><span class="say">이 증거 PDF에 하이라이트 넣어줘</span><span class="badge out">PDF</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">면접교섭일지 검토<span class="skill-id">visitation-log-review</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">의뢰인이 작성한 면접교섭일지를 검토·수정해 제출 가능한 형태로 다듬습니다.</p>
+            <div class="badges"><span class="say">면접교섭일지 검토해줘</span><span class="badge out">.docx</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="group-key">E</span>
+          <h3>재산 · 양육 계산</h3>
+        </div>
+        <div class="skill">
+          <div class="skill-name">재산분할 기록 진단<span class="skill-id">property-record-analysis · v0.1.0</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">재산분할 작업에 앞서 기록 폴더를 스코핑 진단합니다 — 어떤 자료가 있고 무엇이 빠졌는지 파악하는 선행 단계입니다.</p>
+            <div class="badges"><span class="say">재산분할 기록 진단해줘</span><span class="badge out">.md 보고서</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">재산분할명세표 생성<span class="skill-id">property-division · v0.7.0</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">기록에서 재산 항목을 추출해 재산분할명세표 엑셀을 생성합니다. 3중 검증 게이트와 OCR 처리를 내장했습니다.</p>
+            <div class="badges"><span class="say">재산분할명세표 만들어줘</span><span class="badge out">.xlsx</span></div>
+          </div>
+        </div>
+        <div class="skill">
+          <div class="skill-name">양육비 산정 계산기<span class="skill-id">child-support-calculation · v0.1.0</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">서울가정법원 양육비 산정기준표(2021)를 내장한 계산기로 양육비 산정 엑셀을 만듭니다.</p>
+            <div class="badges"><span class="say">양육비 계산해줘</span><span class="badge out">.xlsx</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <span class="group-key">F</span>
+          <h3>변호사 개인 콘텐츠 문체</h3>
+          <span class="group-note">개별 변호사 전용 커스텀</span>
+        </div>
+        <div class="skill">
+          <div class="skill-name">개인 문체 스킬<span class="skill-id">choi-hyunjung-blog-style · jang-eunyoung-column-style · v0.1</span></div>
+          <div class="skill-body">
+            <p class="skill-desc">변호사 개인의 실제 글(네이버 블로그, 법률신문 칼럼 등)을 코퍼스로 분석해 그 문체를 재현하는 개별 커스텀 스킬입니다. 현재 최현정 변호사 블로그 문체, 장은영 변호사 칼럼 문체 두 종이 있으며, <b>내 문체 스킬도 주문 제작할 수 있습니다.</b></p>
+            <div class="badges"><span class="say">제 블로그 문체 스킬도 만들어 주세요</span><span class="badge">개별 계약</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="phrases">
+    <div class="wrap">
+      <div class="sec-label">05 — 요청 문구집</div>
+      <h2>자주 쓰는 말, 그대로 복사해 쓰세요</h2>
+      <div class="phrase-cols">
+        <div class="phrase-card">
+          <h4>서면 작성</h4>
+          <span class="say">상대방 준비서면 반박하는 준비서면 초안 잡아줘</span>
+          <span class="say">청구취지 변경 준비서면 써줘</span>
+          <span class="say">이혼 사건 최종 준비서면 정리해줘</span>
+          <span class="say">의뢰인 본인진술서 만들어줘</span>
+        </div>
+        <div class="phrase-card">
+          <h4>기록 · 증거</h4>
+          <span class="say">이 폴더 기록으로 케이스 위키 만들어줘</span>
+          <span class="say">"양육을 전담해 왔다"는 취지 진술이 기록 어디에 있는지 찾아줘</span>
+          <span class="say">미제출 증거 중 낼 만한 것 선별해줘</span>
+          <span class="say">갑 제3호증 PDF 핵심 부분 하이라이트해줘</span>
+        </div>
+        <div class="phrase-card">
+          <h4>계산 · 분석</h4>
+          <span class="say">재산분할 기록 먼저 진단해줘</span>
+          <span class="say">이 기록으로 재산분할명세표 만들어줘</span>
+          <span class="say">양쪽 소득 기준으로 양육비 계산해줘</span>
+          <span class="say">상담 전 분석보고서 내부용으로 만들어줘</span>
+        </div>
+        <div class="phrase-card">
+          <h4>계약 · 운영</h4>
+          <span class="say">이 사건 수임계약서 작성해줘</span>
+          <span class="say">다음 주 변론기일 복대리 요청서 만들어줘</span>
+          <span class="say">면접교섭일지 검토해서 다듬어줘</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      <div class="sec-label">06 — 작업 규칙 · 산출물 읽는 법</div>
+      <h2>결과물을 받으면 이렇게 확인하세요</h2>
+      <ul class="rule-list">
+        <li>완성 문서는 작업 폴더 아래 <code class="path">output/</code>에 저장되고, 파일명은 <code class="path">YYYYMMDD_문서명_사건명_v버전</code> 영문 규칙을 따릅니다. 버전이 올라가도 이전 파일을 덮어쓰지 않고 누적됩니다.</li>
+        <li>산출물마다 같은 이름의 <b>QA 보고서</b>(<code class="path">_QA.md</code>)가 함께 생성됩니다. 무엇을 검증했고 무엇이 미확인으로 남았는지 기록되어 있으니, 본문보다 먼저 훑어보시길 권합니다.</li>
+        <li>본문에 <b><code class="path">[&nbsp;&nbsp;]</code> 빈칸이나 「확인 필요」 표시</b>가 있으면, 자료에서 확인되지 않아 임의로 채우지 않은 항목입니다. 오류가 아니라 설계된 동작입니다.</li>
+        <li>손글씨 숫자, 고유명사, 날짜처럼 오독 위험이 있는 항목은 전수 「확인 필요」 처리됩니다. 제출 전 원자료 대조는 담당 변호사의 몫입니다.</li>
+      </ul>
+      <div class="callout">
+        <b>최종 검토 책임은 언제나 변호사에게 있습니다.</b>
+        모두의 어쏘는 날조를 막는 절차를 겹겹이 내장했지만, 초안 도구이지 결재권자가 아닙니다.
+        법원 제출 전에는 인용 면수·금액·날짜·당사자 표시를 반드시 원기록과 대조해 주세요.
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-label">07 — 자주 묻는 질문</div>
+      <h2>FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>요청했는데 다른 스킬이 발동하거나, 아무 스킬도 발동하지 않아요.</summary>
+          <div class="faq-body">
+            <p>요청 문구에 문서 유형을 명시해 보세요. "서면 하나 써줘"보다 "준비서면 써줘"가 정확합니다. 그래도 안 되면 스킬 이름을 직접 지목할 수 있습니다 — "preparatory-brief-drafting 스킬로 준비서면 작성해줘"처럼요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>결과물에 빈칸 [ &nbsp;]이 많아요. 실패한 건가요?</summary>
+          <div class="faq-body">
+            <p>아닙니다. 자료에서 확인되지 않은 값을 지어내는 대신 빈칸으로 남기는 것이 모두의 어쏘의 핵심 설계입니다. QA 보고서에 어떤 항목이 왜 비었는지 정리되어 있으니, 해당 자료를 추가로 제공하고 다시 요청하시면 채워집니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>케이스 위키 v2.2와 v3.1 중 무엇을 쓰면 되나요?</summary>
+          <div class="faq-body">
+            <p>기록 전체를 정리해 파악하는 용도라면 v2.2로 충분합니다. 서면을 쓰면서 "이 구절이 기록 몇 면에 있더라?"를 자주 찾게 되는 사건이라면, 인용 색인(핀포인트)이 있는 v3.1을 권합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>일반 문서 요약이나 검색과 뭐가 다른가요?</summary>
+          <div class="faq-body">
+            <p>출처 규율입니다. 모든 사실 기재에 출처 태깅을 요구하고, 공문서를 우선하며, 추정을 금지합니다. 그리고 산출물이 법원 제출 형식과 실무 문체를 갖춰 나오기 때문에, 받은 뒤 다듬는 시간이 크게 줄어듭니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>우리 사무실 업무에 맞는 새 스킬을 만들어 줄 수 있나요?</summary>
+          <div class="faq-body">
+            <p>가능합니다. 반복되는 문서 유형(의견서, 내용증명, 특정 사건 유형의 서면 등)이 있다면 샘플 서면과 함께 문의해 주세요. 개인 문체 스킬(F그룹)처럼 개별 주문 제작으로 진행됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>오류를 발견했어요. 어디에 알리면 되나요?</summary>
+          <div class="faq-body">
+            <p>조미현 변호사(<a href="mailto:mhcho@ilmaclaw.co.kr" style="color:var(--navy)">mhcho@ilmaclaw.co.kr</a>)에게 사용한 요청 문구와 결과물을 함께 보내 주세요. 스킬은 계속 버전업되며, 개선 사항은 카탈로그에 반영됩니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="f-brand">모두의 어쏘</span>
+    <span>개발 · 문의 — 조미현 변호사 (법무법인 일맥) · <a href="mailto:mhcho@ilmaclaw.co.kr">mhcho@ilmaclaw.co.kr</a></span>
+    <span>스킬 카탈로그 기준일 2026-07-04 · 본 안내서는 라이선스 사용자용입니다</span>
+  </div>
+</footer>
+
+</body>
+</html>
